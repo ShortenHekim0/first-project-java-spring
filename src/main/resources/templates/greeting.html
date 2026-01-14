@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Greeting Page - Task 1</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .logo-placeholder {
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 20px auto;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        h1 {
+            color: #333;
+            margin: 20px 0;
+        }
+        p {
+            color: #666;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .date-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            color: #495057;
+            font-weight: bold;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #e9ecef;
+            margin: 30px 0;
+        }
+        .task-info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Logo placeholder (görsel yerine) -->
+    <img th:src="@{/images/vistula.png}" alt="Vistula Logo" style="max-width: 200px; margin: 20px auto; display: block;"/>
+
+    <!-- Dinamik mesaj -->
+    <h1 th:text="${message}">Welcome Message</h1>
+
+    <!-- Tarih ve saat -->
+    <p>Current Date and Time:</p>
+    <div class="date-box" th:text="${currentDate}">2026-01-14</div>
+
+    <hr/>
+
+    <!-- Task bilgisi -->
+    <div class="task-info">
+        <p><strong>✅ Task 1 - Spring Boot Application</strong></p>
+        <p>Spring Framework - First Controller with Thymeleaf</p>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 14px; color: #999;">
+        Created at Akademia Finansów i Biznesu Vistula
+    </p>
+</div>
+</body>
+</html>
